@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV ChargeHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">⚡ EV ChargeHub</div>
+        <div class="nav-links">
+            <a href="#stations">Stations</a>
+            <a href="#bookings">My Bookings</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="badge">SMART EV CHARGING</p>
+            <h1>Charge smarter.<br>Drive farther. ⚡</h1>
+            <p>Find EV charging stations, check availability and reserve your charging slot.</p>
+            <a href="#stations" class="hero-button">Find Charging Station</a>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <h2>Find a Charging Station</h2>
+        <div class="search-box">
+            <input type="text" id="searchLocation" placeholder="Search location...">
+            <select id="chargerType">
+                <option value="">All Charger Types</option>
+                <option value="DC Fast Charging">DC Fast Charging</option>
+                <option value="AC Charging">AC Charging</option>
+            </select>
+            <button onclick="loadStations()">Search</button>
+        </div>
+    </section>
+
+    <section id="stations" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="small-title">EXPLORE</p>
+                <h2>Charging Stations</h2>
+            </div>
+            <span id="stationCount"></span>
+        </div>
+        <div id="stationList" class="station-grid">
+            <p>Loading stations...</p>
+        </div>
+    </section>
+
+    <section id="bookings" class="section bookings-section">
+        <div class="section-heading">
+            <div>
+                <p class="small-title">MANAGE</p>
+                <h2>My Bookings</h2>
+            </div>
+        </div>
+        <div id="bookingList"><p>No bookings yet.</p></div>
+    </section>
+</main>
+
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeBookingModal()">×</button>
+        <h2>Reserve Charging Slot</h2>
+        <p id="selectedStation"></p>
+
+        <form id="bookingForm">
+            <input type="text" id="userName" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="10-digit phone number" maxlength="10" required>
+            <input type="text" id="vehicleNumber" placeholder="Vehicle Number" required>
+            <select id="vehicleType" required>
+                <option value="">Select Vehicle Type</option>
+                <option value="Car">Electric Car</option>
+                <option value="Bike">Electric Bike</option>
+                <option value="Scooter">Electric Scooter</option>
+            </select>
+            <input type="date" id="bookingDate" required>
+            <select id="timeSlot" required>
+                <option value="">Select Time Slot</option>
+                <option>8:00 AM - 9:00 AM</option>
+                <option>9:00 AM - 10:00 AM</option>
+                <option>10:00 AM - 11:00 AM</option>
+                <option>11:00 AM - 12:00 PM</option>
+                <option>12:00 PM - 1:00 PM</option>
+                <option>2:00 PM - 3:00 PM</option>
+                <option>4:00 PM - 5:00 PM</option>
+                <option>6:00 PM - 7:00 PM</option>
+            </select>
+            <button type="submit" class="submit-button">Confirm Booking ⚡</button>
+        </form>
+        <div id="bookingMessage"></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 EV ChargeHub | Smart Mobility Platform</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
